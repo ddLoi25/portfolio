@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/User/Downloads/**)",
+      "Bash(unzip -o \"/c/Users/User/Downloads/PD V2..zip\" -d \"./extracted\")",
+      "Bash(npm --version)",
+      "Bash(mkdir -p app components public/assets)",
+      "Bash(cp \"extracted/design_handoff_portfolio/design-reference/assets/portrait.png\" public/assets/portrait.png)",
+      "Bash(cp \"extracted/design_handoff_portfolio/design-reference/assets/skyline.png\" public/assets/skyline.png)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(curl -s http://localhost:3000 -o /tmp/page.html -w \"HTTP %{http_code}  size=%{size_download}\\\\n\")",
+      "Read(//tmp/**)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(curl -s http://localhost:3000 -o /tmp/p2.html -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s http://localhost:3000 -o /tmp/p3.html -w \"page HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s -o /dev/null -w \"img1 HTTP %{http_code}  type=%{content_type}\\\\n\" \"http://localhost:3000/assets/Annotation%202026-06-13%20114213.png\")",
+      "Read(//d D:/**)",
+      "Bash(npx tsc:*)",
+      "Bash(echo \"EXIT:$?\")",
+      "Read(//c/Users/User/.claude/skills/**)",
+      "Read(//c/Users/User/AppData/Roaming/Claude/**)",
+      "Read(//c/Users/User/.claude/**)"
+    ]
+  }
+}

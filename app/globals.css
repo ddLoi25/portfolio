@@ -1,0 +1,309 @@
+:root {
+  /* Custom easing curves (Emil Kowalski) — stronger than built-in CSS easings. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #e9e4d7;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: #22303e;
+  color: #e9e4d7;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Anchored sections clear the 58px sticky masthead when jumped to. */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+/* Keyboard focus: palette-matched ring instead of the default browser blue. */
+a:focus-visible {
+  outline: 2px solid #44637E;
+  outline-offset: 3px;
+}
+
+/* ---- Hover states (inline styles can't express :hover) ---- */
+/* Smooth the hover/press transitions with the custom ease-out curve. */
+.nav-link,
+.btn-primary,
+.btn-secondary,
+.project-title,
+.contact-email,
+.social-link {
+  transition: background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out), border-color 0.2s var(--ease-out),
+    text-decoration-color 0.2s var(--ease-out),
+    transform 0.16s var(--ease-out);
+}
+
+/* Press feedback — buttons scale down subtly to confirm the tap (Emil). */
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+
+/* Hover-driven motion is gated to real pointers so touch taps don't stick. */
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  .btn-primary:hover {
+    background: #44637e !important;
+  }
+
+  .btn-secondary:hover {
+    background: #1d1b18 !important;
+    color: #e9e4d7 !important;
+  }
+
+  .project-title:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 7px;
+    text-decoration-color: #8fa7bc;
+  }
+
+  .project-media:hover {
+    transform: translateY(-8px);
+  }
+
+  .contact-email:hover {
+    color: #8fa7bc !important;
+  }
+
+  .social-link:hover {
+    border-bottom-color: #8fa7bc !important;
+    color: #8fa7bc !important;
+  }
+}
+
+/* ---- Permanent chalk marks (wiped on once the dot scrolls past) ---- */
+/* Both marks share a grainy white body and a left-to-right clip-path wipe. */
+.chalk {
+  background: #f4f1e8;
+  filter: url(#chalk);
+  opacity: 0.92;
+}
+
+/* Bold swipe smeared across the eyes — a thick rounded chalk bar. */
+.chalk-swipe {
+  border-radius: 999px;
+  clip-path: inset(0 100% 0 0 round 999px);
+}
+.chalk-swipe.chalk-on {
+  animation: chalk-wipe-pill 0.6s var(--ease-out) forwards;
+}
+@keyframes chalk-wipe-pill {
+  to {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+}
+
+/* Large smear filling a section background — a broad rounded slab.
+   Uses the cheaper grain-only filter (no displacement) to stay performant. */
+.chalk-smear {
+  border-radius: 30px;
+  opacity: 0.14;
+  filter: url(#chalk-grain);
+  clip-path: inset(0 100% 0 0 round 30px);
+}
+.chalk-smear.chalk-on {
+  animation: chalk-wipe-rect 0.8s var(--ease-out) forwards;
+}
+@keyframes chalk-wipe-rect {
+  to {
+    clip-path: inset(0 0 0 0 round 30px);
+  }
+}
+
+/* ---- Responsive: stack grids, disable travelling period below 900px ---- */
+@media (max-width: 900px) {
+  #dot-trail,
+  #travelling-dot {
+    display: none !important;
+  }
+  .static-dot {
+    background: #44637e;
+    border-radius: 50%;
+  }
+  .hero-grid,
+  .about-grid,
+  .services-grid,
+  .work-row,
+  .experience-row {
+    grid-template-columns: 1fr !important;
+  }
+  .work-row .project-media {
+    grid-row: 1;
+  }
+  .footer-bar {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* Header collapses gracefully on narrow screens: keep only the masthead name. */
+@media (max-width: 760px) {
+  .masthead-nav,
+  .masthead-vol {
+    display: none !important;
+  }
+  .mobile-nav-toggle {
+    display: inline-flex !important;
+  }
+}
+
+/* ---- Mobile navigation (hamburger + slide-down panel) ---- */
+.burger {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 16px;
+  height: 11px;
+}
+.burger span {
+  display: block;
+  height: 1.5px;
+  width: 100%;
+  background: #1d1b18;
+  transition: transform 0.2s var(--ease-out), opacity 0.2s var(--ease-out);
+}
+.burger.open span:nth-child(1) {
+  transform: translateY(4.75px) rotate(45deg);
+}
+.burger.open span:nth-child(2) {
+  opacity: 0;
+}
+.burger.open span:nth-child(3) {
+  transform: translateY(-4.75px) rotate(-45deg);
+}
+
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 58px 0 0 0;
+  z-index: 48;
+  background: rgba(29, 27, 24, 0.28);
+}
+.mobile-nav-backdrop[data-state="open"] {
+  animation: nav-fade-in 0.22s var(--ease-out) both;
+}
+.mobile-nav-backdrop[data-state="closed"] {
+  animation: nav-fade-out 0.16s var(--ease-out) both;
+}
+.mobile-nav-panel {
+  position: fixed;
+  top: 58px;
+  left: 0;
+  right: 0;
+  z-index: 49;
+  background: #e9e4d7;
+  border-bottom: 1px solid #1d1b18;
+  padding: 4px 24px 20px;
+}
+/* Enter is gentle (220ms); exit snaps faster (160ms) — Emil's asymmetry. */
+.mobile-nav-panel[data-state="open"] {
+  animation: nav-panel-in 0.22s var(--ease-out) both;
+}
+.mobile-nav-panel[data-state="closed"] {
+  animation: nav-panel-out 0.16s var(--ease-out) both;
+}
+.mobile-nav-link {
+  display: block;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(29, 27, 24, 0.16);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1d1b18;
+  text-decoration: none;
+}
+.mobile-nav-link:last-child {
+  border-bottom: none;
+}
+.mobile-nav-link:active {
+  color: #44637e;
+}
+
+@keyframes nav-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes nav-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes nav-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes nav-panel-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* ---- Respect users who prefer reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none !important;
+    /* Show the first band statically instead of scrolling */
+    transform: translateX(0) !important;
+  }
+  .project-media,
+  .project-media:hover {
+    transition: none !important;
+    transform: none !important;
+  }
+  .mobile-nav-panel,
+  .mobile-nav-backdrop,
+  .burger span {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* Chalk still appears (it's permanent content) — just no wipe-on animation */
+  .chalk-swipe.chalk-on,
+  .chalk-smear.chalk-on {
+    animation: none !important;
+    clip-path: inset(0 0 0 0 round 999px) !important;
+  }
+}

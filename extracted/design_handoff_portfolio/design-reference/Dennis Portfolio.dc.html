@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #E9E4D7; -webkit-font-smoothing: antialiased; }
+    ::selection { background: #22303E; color: #E9E4D7; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  </style>
+</helmet>
+
+<div style="font-family: 'Source Serif 4', Georgia, serif; color: #1D1B18; background: #E9E4D7; min-height: 100vh; overflow-x: clip;">
+
+  <!-- Halftone ink trail behind the travelling period -->
+  <canvas id="dot-trail" style="position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 39; pointer-events: none;"></canvas>
+
+  <!-- The travelling period — driven by scroll in the logic class -->
+  <div ref="{{ dotRef }}" style="position: fixed; left: 0; top: 0; width: 100px; height: 100px; border-radius: 50%; background: #44637E; z-index: 40; pointer-events: none; opacity: 0; transform-origin: 50% 50%; will-change: transform;"></div>
+
+  <!-- ============ DATELINE HEADER ============ -->
+  <header data-screen-label="Header" style="position: sticky; top: 0; z-index: 50; background: #E9E4D7; border-bottom: 1px solid #1D1B18;">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; height: 58px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">
+      <a href="#top" style="color: #1D1B18; text-decoration: none; font-weight: 600;">Dennis&nbsp;Damalerio</a>
+      <nav style="display: flex; gap: 32px;">
+        <a href="#about" style="color: #1D1B18; text-decoration: none;" style-hover="text-decoration: underline; text-underline-offset: 5px;">About</a>
+        <a href="#services" style="color: #1D1B18; text-decoration: none;" style-hover="text-decoration: underline; text-underline-offset: 5px;">Services</a>
+        <a href="#work" style="color: #1D1B18; text-decoration: none;" style-hover="text-decoration: underline; text-underline-offset: 5px;">Work</a>
+        <a href="#experience" style="color: #1D1B18; text-decoration: none;" style-hover="text-decoration: underline; text-underline-offset: 5px;">Experience</a>
+        <a href="#contact" style="color: #1D1B18; text-decoration: none;" style-hover="text-decoration: underline; text-underline-offset: 5px;">Contact</a>
+      </nav>
+      <span style="color: #6E747A;">Vol. 01 — June 2026</span>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" data-screen-label="Hero" style="position: relative; border-bottom: 1px solid #1D1B18; overflow: clip;">
+    <div style="position: absolute; top: -140px; left: -100px; width: 420px; height: 420px; border-radius: 50%; background: #8FA7BC; z-index: 0;"></div>
+    <div style="position: absolute; top: 120px; left: 44%; width: 150px; height: 220px; background-image: radial-gradient(circle, rgba(29,27,24,0.32) 1px, transparent 1.3px); background-size: 7px 7px; z-index: 0;"></div>
+
+    <div style="position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 72px 48px 0 48px; display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: end;">
+
+      <div style="padding-bottom: 72px;">
+        <p style="margin: 0 0 28px 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; border-top: 1px solid #1D1B18; border-bottom: 1px solid #1D1B18; padding: 9px 2px; display: inline-block;">Friday 12 June 2026&nbsp;&nbsp;·&nbsp;&nbsp;Issue No. 01&nbsp;&nbsp;·&nbsp;&nbsp;Portfolio Edition</p>
+        <h1 style="margin: 0; font-family: 'Abril Fatface', serif; font-weight: 400; font-size: clamp(96px, 13vw, 176px); line-height: 0.92; letter-spacing: -0.01em;">DD<span data-dot-marker="0" data-dot-size="40" data-dot-color="#44637E" style="display: inline-block; width: 40px; height: 40px; margin-left: 8px;"></span></h1>
+        <h2 style="margin: 28px 0 0 0; font-family: 'Playfair Display', serif; font-weight: 600; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.12; max-width: 15ch; text-wrap: pretty;">Amazon SEO, engineered into AI&nbsp;systems.</h2>
+
+        <div style="margin-top: 36px; display: grid; grid-template-columns: auto 1fr; gap: 24px; max-width: 560px;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; border-top: 3px solid #1D1B18; padding-top: 10px; height: fit-content;">The brief</span>
+          <p style="margin: 0; font-size: 18px; line-height: 1.65; border-top: 1px solid #1D1B18; padding-top: 10px; text-wrap: pretty;">Dennis Damalerio is an Amazon SEO specialist who builds AI-powered systems and workflows — turning search data, listings, and operations into answers businesses can act on.</p>
+        </div>
+
+        <div style="margin-top: 44px; display: flex; gap: 16px; flex-wrap: wrap;">
+          <a href="#work" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; background: #22303E; color: #E9E4D7; text-decoration: none; padding: 16px 28px; display: inline-block;" style-hover="background: #44637E;">Selected work ↓</a>
+          <a href="#contact" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; background: transparent; color: #1D1B18; text-decoration: none; padding: 15px 28px; display: inline-block; border: 1px solid #1D1B18;" style-hover="background: #1D1B18; color: #E9E4D7;">Get in touch</a>
+        </div>
+      </div>
+
+      <div style="position: relative; align-self: end;">
+        <div style="position: absolute; top: -48px; right: -36px; width: 260px; height: 260px; border-radius: 50%; background: #8FA7BC; z-index: 0;"></div>
+        <div style="position: absolute; left: -56px; bottom: 60px; width: 200px; height: 280px; background-image: radial-gradient(circle, rgba(29,27,24,0.35) 1px, transparent 1.3px); background-size: 6px 6px; z-index: 0;"></div>
+        <div style="position: absolute; top: 36px; left: 36px; right: -28px; bottom: -1px; background: #22303E; z-index: 0;"></div>
+        <img src="assets/portrait.png" alt="Portrait of Dennis Damalerio, editorial collage treatment" style="position: relative; z-index: 1; display: block; width: 100%; height: 620px; object-fit: cover; object-position: top;">
+        <p style="position: absolute; z-index: 2; left: -56px; bottom: 18px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; background: #E9E4D7; border: 1px solid #1D1B18; padding: 8px 12px;">Fig. 01 — The operator</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div data-screen-label="Marquee" style="background: #22303E; color: #E9E4D7; border-bottom: 1px solid #1D1B18; overflow: hidden; padding: 13px 0;">
+    <div style="display: flex; width: max-content; animation: marquee 36s linear infinite; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; white-space: nowrap;">
+      <span style="padding-right: 0px;">Amazon SEO&nbsp;&nbsp;✶&nbsp;&nbsp;AI workflows&nbsp;&nbsp;✶&nbsp;&nbsp;Listing optimization&nbsp;&nbsp;✶&nbsp;&nbsp;Automation&nbsp;&nbsp;✶&nbsp;&nbsp;Business solutions&nbsp;&nbsp;✶&nbsp;&nbsp;Keyword strategy&nbsp;&nbsp;✶&nbsp;&nbsp;</span>
+      <span style="padding-right: 0px;">Amazon SEO&nbsp;&nbsp;✶&nbsp;&nbsp;AI workflows&nbsp;&nbsp;✶&nbsp;&nbsp;Listing optimization&nbsp;&nbsp;✶&nbsp;&nbsp;Automation&nbsp;&nbsp;✶&nbsp;&nbsp;Business solutions&nbsp;&nbsp;✶&nbsp;&nbsp;Keyword strategy&nbsp;&nbsp;✶&nbsp;&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" data-screen-label="About" style="border-bottom: 1px solid #1D1B18;">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 88px 48px 96px 48px;">
+      <div data-reveal="0" style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 3px solid #1D1B18; padding-bottom: 14px; margin-bottom: 56px;">
+        <h3 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 44px;">About<span data-dot-marker="1" data-dot-size="13" data-dot-color="#44637E" style="display: inline-block; width: 13px; height: 13px; margin-left: 7px;"></span></h3>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E747A;">No. 01 — The profile</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr 280px; gap: 56px;">
+        <p data-reveal="80" style="margin: 0; font-size: 18px; line-height: 1.72; text-wrap: pretty;"><span style="float: left; font-family: 'Abril Fatface', serif; font-size: 86px; line-height: 0.72; padding: 10px 14px 2px 0;">F</span>or years, my job was getting products found on Amazon — keyword research, listing optimization, and the slow, careful work of climbing search rankings. That work taught me something more valuable than rankings: most business problems are really <em style="font-family: 'Playfair Display', serif;">systems problems</em> wearing a disguise.</p>
+        <p data-reveal="160" style="margin: 0; font-size: 18px; line-height: 1.72; text-wrap: pretty;">So I started building the systems. Today I design AI-powered workflows that do the heavy lifting — research that runs itself, listings that improve on a schedule, operations that answer their own questions. My goal is simple: leverage AI to give businesses solutions, not more dashboards to babysit.</p>
+
+        <div data-reveal="240" style="display: flex; flex-direction: column; gap: 0;">
+          <div style="position: relative;">
+            <div style="position: absolute; top: 12px; left: 12px; right: -12px; bottom: -12px; background: #8FA7BC;"></div>
+            <img src="assets/skyline.png" alt="Vintage halftone city skyline" style="position: relative; display: block; width: 100%; height: 300px; object-fit: cover; filter: grayscale(1) contrast(1.05);">
+          </div>
+          <p style="margin: 26px 0 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E747A;">Fig. 02 — The long view</p>
+          <dl style="margin: 18px 0 0 0; font-size: 14px;">
+            <div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #1D1B18; padding: 10px 0;">
+              <dt style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E747A;">Focus</dt>
+              <dd style="margin: 0; text-align: right;">Amazon SEO × AI systems</dd>
+            </div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #1D1B18; padding: 10px 0;">
+              <dt style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E747A;">Approach</dt>
+              <dd style="margin: 0; text-align: right;">Systems over busywork</dd>
+            </div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #1D1B18; border-bottom: 1px solid #1D1B18; padding: 10px 0;">
+              <dt style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E747A;">Status</dt>
+              <dd style="margin: 0; text-align: right;">Open for projects</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services" data-screen-label="Services" style="border-bottom: 1px solid #1D1B18; background: #F0ECE0;">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 88px 48px 96px 48px;">
+      <div data-reveal="0" style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 3px solid #1D1B18; padding-bottom: 14px; margin-bottom: 56px;">
+        <h3 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 44px;">What I do<span data-dot-marker="2" data-dot-size="13" data-dot-color="#44637E" style="display: inline-block; width: 13px; height: 13px; margin-left: 7px;"></span></h3>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E747A;">No. 02 — The services</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;">
+        <article data-reveal="0" style="border-top: 1px solid #1D1B18; padding-top: 24px;" style-hover="background: linear-gradient(transparent, transparent);">
+          <span style="font-family: 'Abril Fatface', serif; font-size: 58px; color: #8FA7BC; line-height: 1;">01</span>
+          <h4 style="margin: 18px 0 14px 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 27px; line-height: 1.2;">Amazon SEO &amp; listings</h4>
+          <p style="margin: 0 0 22px 0; font-size: 16px; line-height: 1.65; color: #3A3935; text-wrap: pretty;">Keyword strategy, listing optimization, and rank growth for marketplace sellers — grounded in search data, not guesswork.</p>
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6E747A;">Keywords · Listings · Rank tracking</p>
+        </article>
+        <article data-reveal="120" style="border-top: 1px solid #1D1B18; padding-top: 24px;">
+          <span style="font-family: 'Abril Fatface', serif; font-size: 58px; color: #44637E; line-height: 1;">02</span>
+          <h4 style="margin: 18px 0 14px 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 27px; line-height: 1.2;">AI systems &amp; workflows</h4>
+          <p style="margin: 0 0 22px 0; font-size: 16px; line-height: 1.65; color: #3A3935; text-wrap: pretty;">Custom AI agents and automation pipelines that take repetitive work off your team's plate — built, documented, and handed over.</p>
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6E747A;">Agents · Automation · Integration</p>
+        </article>
+        <article data-reveal="240" style="border-top: 1px solid #1D1B18; padding-top: 24px;">
+          <span style="font-family: 'Abril Fatface', serif; font-size: 58px; color: #22303E; line-height: 1;">03</span>
+          <h4 style="margin: 18px 0 14px 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 27px; line-height: 1.2;">AI business solutions</h4>
+          <p style="margin: 0 0 22px 0; font-size: 16px; line-height: 1.65; color: #3A3935; text-wrap: pretty;">Consulting for teams who know AI should be solving their problem but not how — I scope it, prove it, and ship the answer.</p>
+          <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6E747A;">Strategy · Prototyping · Delivery</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SELECTED WORK ============ -->
+  <section id="work" data-screen-label="Selected work" style="border-bottom: 1px solid #1D1B18;">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 88px 48px 104px 48px;">
+      <div data-reveal="0" style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 3px solid #1D1B18; padding-bottom: 14px; margin-bottom: 64px;">
+        <h3 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 44px;">Selected work<span data-dot-marker="3" data-dot-size="13" data-dot-color="#44637E" style="display: inline-block; width: 13px; height: 13px; margin-left: 7px;"></span></h3>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E747A;">No. 03 — The evidence</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 96px;">
+
+        <article data-reveal="0" style="display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center;">
+          <div>
+            <p style="margin: 0 0 10px 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E747A;">2025 · Amazon SEO · <span style="color: #44637E;">№ 01</span><span data-dot-marker="4" data-dot-size="11" data-dot-color="#44637E" style="display: inline-block; width: 11px; height: 11px; margin-left: 8px;"></span></p>
+            <h4 style="margin: 0 0 16px 0;"><a href="#work" style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 42px; line-height: 1.1; color: #1D1B18; text-decoration: none;" style-hover="text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; text-decoration-color: #8FA7BC;">Rank Engine</a></h4>
+            <p style="margin: 0 0 24px 0; font-size: 17px; line-height: 1.65; color: #3A3935; text-wrap: pretty;">A keyword-intelligence workflow that mines Amazon search data nightly, clusters opportunities, and briefs the team each morning — research that used to take a week, done before coffee.</p>
+            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">Case study — coming soon</p>
+          </div>
+          <div style="position: relative; transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);" style-hover="transform: translateY(-8px);">
+            <div style="position: absolute; top: 16px; left: 16px; right: -16px; bottom: -16px; background: #8FA7BC;"></div>
+            <div style="position: relative; border: 1px solid #1D1B18; background: #DDD8CB;">
+              <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="work-rank-engine" shape="rect" placeholder="Drop a Rank Engine screenshot" hint-size="100%,400px" style="display: block; width: 100%; height: 400px;"></x-import>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal="0" style="display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center;">
+          <div style="position: relative; transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);" style-hover="transform: translateY(-8px);">
+            <div style="position: absolute; top: 16px; right: 16px; left: -16px; bottom: -16px; background: #22303E;"></div>
+            <div style="position: relative; border: 1px solid #1D1B18; background: #DDD8CB;">
+              <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="work-listing-lab" shape="rect" placeholder="Drop a Listing Lab screenshot" hint-size="100%,400px" style="display: block; width: 100%; height: 400px;"></x-import>
+            </div>
+          </div>
+          <div>
+            <p style="margin: 0 0 10px 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E747A;">2025 · AI systems · <span style="color: #44637E;">№ 02</span><span data-dot-marker="5" data-dot-size="11" data-dot-color="#44637E" style="display: inline-block; width: 11px; height: 11px; margin-left: 8px;"></span></p>
+            <h4 style="margin: 0 0 16px 0;"><a href="#work" style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 42px; line-height: 1.1; color: #1D1B18; text-decoration: none;" style-hover="text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; text-decoration-color: #8FA7BC;">Listing Lab</a></h4>
+            <p style="margin: 0 0 24px 0; font-size: 17px; line-height: 1.65; color: #3A3935; text-wrap: pretty;">An AI copy system that drafts, scores, and iterates Amazon listings against live keyword targets — every title, bullet, and backend term accounted for.</p>
+            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">Case study — coming soon</p>
+          </div>
+        </article>
+
+        <article data-reveal="0" style="display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center;">
+          <div>
+            <p style="margin: 0 0 10px 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E747A;">2026 · Automation · <span style="color: #44637E;">№ 03</span><span data-dot-marker="6" data-dot-size="11" data-dot-color="#44637E" style="display: inline-block; width: 11px; height: 11px; margin-left: 8px;"></span></p>
+            <h4 style="margin: 0 0 16px 0;"><a href="#work" style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 42px; line-height: 1.1; color: #1D1B18; text-decoration: none;" style-hover="text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; text-decoration-color: #8FA7BC;">Ops Autopilot</a></h4>
+            <p style="margin: 0 0 24px 0; font-size: 17px; line-height: 1.65; color: #3A3935; text-wrap: pretty;">An end-to-end workflow automating a seller's daily operations — inventory flags, review triage, and support replies routed through AI with a human checkpoint where it counts.</p>
+            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">Case study — coming soon</p>
+          </div>
+          <div style="position: relative; transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);" style-hover="transform: translateY(-8px);">
+            <div style="position: absolute; top: 16px; left: 16px; right: -16px; bottom: -16px; background-image: radial-gradient(circle, rgba(29,27,24,0.4) 1px, transparent 1.3px); background-size: 6px 6px;"></div>
+            <div style="position: relative; border: 1px solid #1D1B18; background: #DDD8CB;">
+              <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="work-ops-autopilot" shape="rect" placeholder="Drop an Ops Autopilot screenshot" hint-size="100%,400px" style="display: block; width: 100%; height: 400px;"></x-import>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal="0" style="display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center;">
+          <div style="position: relative; transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);" style-hover="transform: translateY(-8px);">
+            <div style="position: absolute; top: 16px; right: 16px; left: -16px; bottom: -16px; background: #44637E;"></div>
+            <div style="position: relative; border: 1px solid #1D1B18; background: #DDD8CB;">
+              <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="work-answer-desk" shape="rect" placeholder="Drop an Answer Desk screenshot" hint-size="100%,400px" style="display: block; width: 100%; height: 400px;"></x-import>
+            </div>
+          </div>
+          <div>
+            <p style="margin: 0 0 10px 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E747A;">2026 · AI solutions · <span style="color: #44637E;">№ 04</span><span data-dot-marker="7" data-dot-size="11" data-dot-color="#44637E" style="display: inline-block; width: 11px; height: 11px; margin-left: 8px;"></span></p>
+            <h4 style="margin: 0 0 16px 0;"><a href="#work" style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 42px; line-height: 1.1; color: #1D1B18; text-decoration: none;" style-hover="text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; text-decoration-color: #8FA7BC;">Answer Desk</a></h4>
+            <p style="margin: 0 0 24px 0; font-size: 17px; line-height: 1.65; color: #3A3935; text-wrap: pretty;">An AI assistant trained on a company's own documents and data, answering the questions teams used to dig for — sources cited, in plain language.</p>
+            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">Case study — coming soon</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience" data-screen-label="Experience" style="border-bottom: 1px solid #1D1B18; background: #F0ECE0;">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 88px 48px 96px 48px;">
+      <div data-reveal="0" style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 3px solid #1D1B18; padding-bottom: 14px; margin-bottom: 8px;">
+        <h3 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 44px;">Experience<span data-dot-marker="8" data-dot-size="13" data-dot-color="#44637E" style="display: inline-block; width: 13px; height: 13px; margin-left: 7px;"></span></h3>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E747A;">No. 04 — The record</span>
+      </div>
+
+      <div data-reveal="80" style="display: grid; grid-template-columns: 200px 1fr 1fr; gap: 32px; padding: 32px 0; border-bottom: 1px solid #1D1B18; align-items: baseline;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em;">2024 — Now</span>
+        <h4 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 26px;">AI Systems Consultant<span style="font-weight: 500; font-style: italic; color: #6E747A;"> · Independent</span></h4>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A3935;">Designing AI workflows and automations for e-commerce teams and small businesses.</p>
+      </div>
+      <div data-reveal="160" style="display: grid; grid-template-columns: 200px 1fr 1fr; gap: 32px; padding: 32px 0; border-bottom: 1px solid #1D1B18; align-items: baseline;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em;">2021 — 2024</span>
+        <h4 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 26px;">Amazon SEO Specialist<span style="font-weight: 500; font-style: italic; color: #6E747A;"> · Brands &amp; agencies</span></h4>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A3935;">Keyword strategy, listing optimization, and rank growth across competitive marketplace categories.</p>
+      </div>
+      <div data-reveal="240" style="display: grid; grid-template-columns: 200px 1fr 1fr; gap: 32px; padding: 32px 0; border-bottom: 1px solid #1D1B18; align-items: baseline;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em;">Earlier</span>
+        <h4 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 26px;">E-commerce operations</h4>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A3935;">Marketplace account management — where the obsession with systems began.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" data-screen-label="Contact" style="background: #22303E; color: #E9E4D7; position: relative; overflow: clip;">
+    <span data-dot-marker="9" data-dot-size="380" data-dot-color="#8FA7BC" data-dot-opacity="0.24" style="position: absolute; top: 70px; right: 110px; width: 2px; height: 2px;"></span>
+    <div style="position: absolute; bottom: 0; left: 0; width: 180px; height: 240px; background-image: radial-gradient(circle, rgba(233,228,215,0.25) 1px, transparent 1.3px); background-size: 7px 7px;"></div>
+    <div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 104px 48px 96px 48px;">
+      <p data-reveal="0" style="margin: 0 0 24px 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #8FA7BC;">No. 05 — The reply coupon</p>
+      <h3 data-reveal="80" style="margin: 0 0 48px 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(40px, 5vw, 68px); line-height: 1.08; max-width: 18ch; text-wrap: pretty;">Have a problem AI should already be solving?</h3>
+      <a data-reveal="160" href="mailto:hello@dennisdamalerio.com" style="display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: clamp(16px, 2.2vw, 26px); letter-spacing: 0.06em; color: #E9E4D7; text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; text-decoration-color: #8FA7BC;" style-hover="color: #8FA7BC;">hello@dennisdamalerio.com</a>
+      <div data-reveal="240" style="margin-top: 56px; display: flex; gap: 36px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;">
+        <a href="#contact" style="color: #E9E4D7; text-decoration: none; border-bottom: 1px solid rgba(233,228,215,0.4); padding-bottom: 4px;" style-hover="border-bottom-color: #8FA7BC; color: #8FA7BC;">LinkedIn ↗</a>
+        <a href="#contact" style="color: #E9E4D7; text-decoration: none; border-bottom: 1px solid rgba(233,228,215,0.4); padding-bottom: 4px;" style-hover="border-bottom-color: #8FA7BC; color: #8FA7BC;">Upwork ↗</a>
+        <a href="#contact" style="color: #E9E4D7; text-decoration: none; border-bottom: 1px solid rgba(233,228,215,0.4); padding-bottom: 4px;" style-hover="border-bottom-color: #8FA7BC; color: #8FA7BC;">X / Twitter ↗</a>
+      </div>
+    </div>
+    <div style="position: relative; border-top: 1px solid rgba(233,228,215,0.25);">
+      <div style="max-width: 1320px; margin: 0 auto; padding: 18px 48px; display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(233,228,215,0.55);">
+        <span>© 2026 Dennis Damalerio</span>
+        <span>Vol. 01 — Printed on digital paper</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  _dotRef = React.createRef();
+
+  componentDidMount() {
+    this._setupDot();
+    // Subtle scroll reveals — progressive enhancement: content is visible without JS,
+    // we hide-then-reveal only once mounted.
+    const els = Array.from(document.querySelectorAll('[data-reveal]'));
+    els.forEach((el) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(26px)';
+      el.style.transition = 'opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1)';
+      el.style.willChange = 'opacity, transform';
+    });
+    this._io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const delay = parseInt(el.getAttribute('data-reveal') || '0', 10);
+        setTimeout(() => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }, delay);
+        this._io.unobserve(el);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+    els.forEach((el) => this._io.observe(el));
+  }
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    if (this._raf) cancelAnimationFrame(this._raf);
+    if (this._ro) this._ro.disconnect();
+    if (this._onResize) window.removeEventListener('resize', this._onResize);
+  }
+
+  // ---- Travelling period -------------------------------------------------
+  _hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+
+  _setupDot() {
+    const nodes = Array.from(document.querySelectorAll('[data-dot-marker]'));
+    if (nodes.length < 2) return;
+    nodes.sort((a, b) => parseInt(a.getAttribute('data-dot-marker'), 10) - parseInt(b.getAttribute('data-dot-marker'), 10));
+    this._dotMarkers = nodes.map((el) => ({
+      el,
+      size: parseFloat(el.getAttribute('data-dot-size')) || 14,
+      color: this._hexToRgb(el.getAttribute('data-dot-color') || '#44637E'),
+      opacity: el.hasAttribute('data-dot-opacity') ? parseFloat(el.getAttribute('data-dot-opacity')) : 1,
+    }));
+    this._measureDot();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this._measureDot());
+    this._onResize = () => this._measureDot();
+    window.addEventListener('resize', this._onResize);
+    this._ro = new ResizeObserver(() => this._measureDot());
+    this._ro.observe(document.body);
+    const loop = () => { this._dotFrame(); this._raf = requestAnimationFrame(loop); };
+    this._raf = requestAnimationFrame(loop);
+  }
+
+  _measureDot() {
+    if (!this._dotMarkers) return;
+    const vh = window.innerHeight;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+    const pts = this._dotMarkers.map((m) => {
+      // offset chain ignores transforms, so reveal animations don't skew measurements
+      let x = 0, y = 0, n = m.el;
+      while (n) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+      const cx = x + m.el.offsetWidth / 2;
+      const cy = y + m.el.offsetHeight / 2;
+      return { cx, cy, size: m.size, color: m.color, opacity: m.opacity, dock: Math.max(0, Math.min(maxScroll, cy - vh * 0.42)) };
+    });
+    for (let i = 1; i < pts.length; i++) {
+      if (pts[i].dock <= pts[i - 1].dock) pts[i].dock = pts[i - 1].dock + 2;
+    }
+    this._dotPts = pts;
+  }
+
+  _dotFrame() {
+    const dot = this._dotRef.current;
+    const pts = this._dotPts;
+    if (!dot || !pts || pts.length < 2) return;
+    const scroll = window.scrollY;
+    let i = 0;
+    while (i < pts.length - 2 && scroll >= pts[i + 1].dock) i++;
+    const a = pts[i], b = pts[i + 1];
+    let u = (scroll - a.dock) / Math.max(1, b.dock - a.dock);
+    u = Math.max(0, Math.min(1, u));
+    const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    const arc = Math.sin(e * Math.PI) * (i % 2 === 0 ? 1 : -1) * 70;
+    const tx = a.cx + (b.cx - a.cx) * e + arc;
+    const ty = a.cy + (b.cy - a.cy) * e;
+    const ts = a.size + (b.size - a.size) * e;
+    const r = Math.round(a.color[0] + (b.color[0] - a.color[0]) * e);
+    const g = Math.round(a.color[1] + (b.color[1] - a.color[1]) * e);
+    const bl = Math.round(a.color[2] + (b.color[2] - a.color[2]) * e);
+    const to = a.opacity + (b.opacity - a.opacity) * e;
+    if (!this._dotCur) this._dotCur = { x: tx, y: ty, s: ts, py: ty };
+    const c = this._dotCur;
+    c.x += (tx - c.x) * 0.16;
+    c.y += (ty - c.y) * 0.16;
+    c.s += (ts - c.s) * 0.16;
+    const vy = c.y - c.py;
+    c.py = c.y;
+    const stretch = Math.min(1.3, 1 + Math.abs(vy) * 0.006);
+    const k = Math.max(0.02, c.s / 100);
+    dot.style.transform = 'translate(' + (c.x - window.scrollX - 50) + 'px,' + (c.y - scroll - 50) + 'px) scale(' + (k / Math.sqrt(stretch)) + ',' + (k * Math.sqrt(stretch)) + ')';
+    dot.style.background = 'rgb(' + r + ',' + g + ',' + bl + ')';
+    dot.style.opacity = String(to);
+
+    // Ink pen trail — a continuous tapered stroke, like an old fountain pen on paper
+    const tc = document.getElementById('dot-trail');
+    if (tc) {
+      const dpr = window.devicePixelRatio || 1;
+      const vw = window.innerWidth, vph = window.innerHeight;
+      if (tc.width !== Math.round(vw * dpr) || tc.height !== Math.round(vph * dpr)) {
+        tc.width = Math.round(vw * dpr);
+        tc.height = Math.round(vph * dpr);
+      }
+      if (!this._trailPts) this._trailPts = [];
+      const trail = this._trailPts;
+      const now = performance.now();
+      const vx = c.pxx === undefined ? 0 : c.x - c.pxx;
+      c.pxx = c.x;
+      const speed = Math.hypot(vx, vy);
+      const lastP = trail[trail.length - 1];
+      const LIFE = 1300;
+      if (speed > 1.2 && to > 0.4 && (!lastP || Math.hypot(c.x - lastP.x, c.y - lastP.y) > 3)) {
+        // pen pressure: slower strokes press harder (wider), fast flicks run thin
+        const base = Math.min(9, Math.max(3.5, c.s * 0.24));
+        trail.push({
+          x: c.x, y: c.y, t: now,
+          w: base * Math.max(0.45, 1.35 - speed * 0.02),
+          col: Math.round(r * 0.45) + ',' + Math.round(g * 0.45) + ',' + Math.round(bl * 0.55),
+        });
+      }
+      while (trail.length && now - trail[0].t > LIFE) trail.shift();
+      if (trail.length > 120) trail.splice(0, trail.length - 120);
+      const ctx = tc.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, vw, vph);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (let j = 1; j < trail.length; j++) {
+        const p0 = trail[j - 1];
+        const p1 = trail[j];
+        const f = 1 - (now - p1.t) / LIFE;
+        if (f <= 0) continue;
+        if (Math.hypot(p1.x - p0.x, p1.y - p0.y) > 90) continue; // never bridge teleports
+        ctx.beginPath();
+        ctx.moveTo(p0.x - window.scrollX, p0.y - scroll);
+        ctx.lineTo(p1.x - window.scrollX, p1.y - scroll);
+        ctx.lineWidth = Math.max(0.8, p1.w * (0.2 + 0.8 * f));
+        ctx.strokeStyle = 'rgba(' + p1.col + ',' + (0.95 * Math.min(1, f * 1.5)).toFixed(3) + ')';
+        ctx.stroke();
+      }
+    }
+  }
+
+  renderVals() {
+    return { dotRef: this._dotRef };
+  }
+}
+</script>
+</body>
+</html>
